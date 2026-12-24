@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+export PATH=/usr/local/bin:/usr/bin:/usr/sbin:/bin:/sbin
+mount -t proc -o hidepid=2,nosuid,nodev,noexec proc /proc
+trap 'echo BOX_INIT_ERROR; echo b > /proc/sysrq-trigger' EXIT
+mount -t devtmpfs dev /dev
+mount -t sysfs -o nosuid,nodev,noexec sys /sys
+mkdir -p /dev/pts /dev/shm /workspace /home/user
+mount -t devpts -o mode=620,gid=5,ptmxmode=666 devpts /dev/pts
+mount -t tmpfs -o nosuid,nodev,mode=1777 tmpfs /dev/shm
+mount -t tmpfs -o nosuid,nodev,mode=1777 tmpfs /tmp
+ln -s /proc/self/fd /dev/fd
+echo 0 > /proc/sys/user/max_user_namespaces
+echo 1 > /proc/sys/kernel/dmesg_restrict
+[ -w /proc/sys/kernel/kptr_restrict ] && echo 1 > /proc/sys/kernel/kptr_restrict
+[ -w /proc/sys/kernel/unprivileged_bpf_disabled ] && echo 2 > /proc/sys/kernel/unprivileged_bpf_disabled
+hostname workstation
+busybox ip link set lo up
+echo 'user:x:1000:1000::/home/user:/bin/bash' >> /etc/passwd
+echo 'user:x:1000:' >> /etc/group
+chown 1000:1000 /home/user
+tr -d '-' </proc/sys/kernel/random/uuid > /etc/machine-id
+ln -s /usr/bin/busybox /usr/local/bin/ps
+python3 -I -u /opt/guest.py
+trap - EXIT
+sync
+echo b > /proc/sysrq-trigger
+while :; do :; done

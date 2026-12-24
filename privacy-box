@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+export PATH="$PATH:/usr/sbin:/sbin"
+runtime=/usr/bin/python3
+[[ -x "$runtime" ]] || runtime="$(command -v python3)"
+exec "$runtime" -E -s -B "$here/linux/box.py" "$@"
