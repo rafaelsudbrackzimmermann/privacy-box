@@ -266,9 +266,9 @@ def vm(stage, mode, port=0, model="deepseek-v4.1-flash-free", profile="strict"):
 
 def choose_profile():
     print("Escolha o perfil da microVM:")
-    print("  [1] Ultra privado (padrão) — só leitura, sem shell, só OpenCode")
-    print("  [2] Com Shell              — edição na cópia e conexão com OpenCode")
-    print("  [3] Com Shell + Internet   — terminal, edição na cópia e web pública (sem LAN/localhost)")
+    print("  [1] Ultra privado (padrão): só leitura, sem shell, só OpenCode")
+    print("  [2] Com Shell             : edição na cópia e conexão com OpenCode")
+    print("  [3] Com Shell + Internet  : terminal, edição na cópia e web pública (sem LAN/localhost)")
     mapping = {"": "strict", "1": "strict", "strict": "strict",
                "2": "shell", "shell": "shell",
                "3": "web", "web": "web"}
