@@ -66,7 +66,7 @@ O cache fica em `~/.cache/privacy-box`. Para mudar o caminho, defina `BOX_CACHE=
 
 ## Windows e macOS por SSH
 
-Não existe instalador nativo para Windows ou macOS porque o isolamento usa `/dev/kvm` direto no kernel Linux em `x86_64`.
+Para **Windows 10 e 11 x64** existe instalador nativo de 1 clique em [`windows/`](../windows/) (veja o [guia técnico do Windows](guia-windows.md)), sem precisar de KVM ou SSH. Para **macOS** (ou se preferir rodar a microVM Linux `/dev/kvm` em um servidor remoto), use o acesso por SSH abaixo.
 
 Você pode usar a Privacy Box pelo terminal do Windows ou do Mac (inclusive Apple Silicon) entrando por SSH em um PC ou servidor Linux x86_64 com KVM. Se esse Linux remoto também for uma VM ou VPS, o provedor precisa liberar virtualização aninhada com `/dev/kvm` acessível. O mesmo vale para WSL2 ou VM local: só funcionam se tiverem virtualização aninhada ativa com leitura e escrita em `/dev/kvm`.
 

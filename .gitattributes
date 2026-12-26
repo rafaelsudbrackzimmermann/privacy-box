@@ -1,5 +1,9 @@
 * text=auto
 privacy-box text eol=lf
 linux/init text eol=lf
+windows/machine/init text eol=lf
 *.sh text eol=lf
 *.py text eol=lf
+*.go text eol=lf
+*.nsi text eol=lf
+*.yml text eol=lf

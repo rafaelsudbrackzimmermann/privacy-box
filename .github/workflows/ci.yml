@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-checks:
+    name: Linux static & hygiene checks
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Run Linux static checks, filter tests and tree hygiene
+        run: python3 -B tests/check.py
+
+  windows-checks:
+    name: Windows Go tests & cross-compile
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.5"
+          cache-dependency-path: windows/go.sum
+
+      - name: Run Windows edition unit and regression tests
+        working-directory: windows
+        run: go test -count=1 -v . ./wire ./machine
+
+      - name: Cross-compile Windows x64 binaries and Linux guest service
+        working-directory: windows
+        run: |
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false -ldflags '-s -w -H windowsgui' -o /tmp/PrivacyBox.exe .
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false ./host/sandbox
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -buildvcs=false -ldflags '-s -w' -o /tmp/service ./machine
+          rm -f /tmp/PrivacyBox.exe /tmp/service

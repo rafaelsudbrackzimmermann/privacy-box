@@ -1,0 +1,80 @@
+PRIVACY BOX • BETA 0.1.6 • WINDOWS 10 E 11 (x64)
+==========================================================================
+
+Rode o OpenCode oficial completo dentro de uma bolha Linux descartável em
+memória RAM, sem expor o resto do seu computador.
+
+
+COMO COMEÇAR EM 3 PASSOS
+--------------------------------------------------------------------------
+1. Abra o atalho "Privacy Box" na Área de Trabalho ou no Menu Iniciar.
+
+2. Para um teste rápido, use as duas planilhas fictícias de exemplo que já
+   vêm selecionadas na tela. Para usar seus arquivos, clique no botão
+   "Escolher pasta do computador" (limite de 128 MB por arquivo, 512 MB no
+   total e 5.000 arquivos) e escolha "Livre na cópia" ou "Somente leitura".
+
+3. Clique em "Iniciar bolha e abrir OpenCode App".
+   - Primeira abertura após instalar: ~35–40 s (varredura do Windows Defender).
+   - Aberturas seguintes: ~10–15 s.
+
+
+O QUE VOCÊ ENCONTRA NO APLICATIVO
+--------------------------------------------------------------------------
+- OpenCode 2.6.7 completo: abre em janela dedicada (sem barra de navegador),
+  com terminal integrado e todos os ~330 provedores liberados (OpenCode,
+  Kilo, Anthropic, OpenAI, Google, OpenRouter, GitHub Copilot e demais).
+
+- "Abrir OpenCode Harness (Terminal)": abre a interface clássica de terminal
+  do OpenCode conectada à mesma bolha, com suporte a UTF-8 e acentos.
+
+- "Atualizar OpenCode": na tela inicial (com a bolha parada), baixa a versão
+  oficial mais nova no GitHub, confere o SHA256SUMS oficial e atualiza o
+  catálogo de provedores sem precisar reinstalar a Privacy Box.
+
+- "Encerrar e sair": desliga a sessão Linux, fecha as janelas dedicadas e
+  apaga o perfil temporário (%TEMP%\PrivacyBoxUI-*, onde o corretor em nuvem
+  já fica desativado) e o perfil AppContainer. Sem uso por 3 minutos (fora
+  de atualizações), o programa encerra sozinho.
+
+- Desinstalação: use "Aplicativos instalados" nas configurações do Windows.
+
+
+O QUE A BOLHA ISOLA (E O QUE DEPENDE DE VOCÊ)
+--------------------------------------------------------------------------
+- Isolamento local: o QEMU roda preso em Windows AppContainer + Job Object,
+  com Linux descartável em RAM e sem placa de rede virtual. Seus arquivos
+  originais nunca são montados nem alterados.
+
+- Rede controlada: toda saída passa por um proxy HTTP/HTTPS público (usando
+  a internet ou a VPN ativa do seu PC), bloqueando disco local, localhost,
+  rede local (LAN), metadados e IPv6 privado.
+
+- Atenção aos seus dados: o filtro automático ignora itens ocultos, links e
+  nomes sensíveis comuns (senha, password, token, secret, credenciais, cofre
+  e chaves), mas NÃO lê o texto interno dos documentos. Só coloque na pasta
+  arquivos que possam ser enviados ao provedor de IA que você escolher.
+
+- Avisos do Windows: compilação beta aberta sem certificado comercial pago
+  Authenticode. Se o SmartScreen exibir alerta ou o Controle Inteligente de
+  Aplicativos bloquear a abertura, não desative as proteções do Windows.
+
+
+COMPONENTES DE TERCEIROS E LICENÇAS
+--------------------------------------------------------------------------
+- Código próprio da Privacy Box: licença MIT.
+  https://github.com/rafaelsudbrackzimmermann/privacy-box
+
+- QEMU 11.2 para Windows (pacote 20261218, Stefan Weil), com DLLs (incluindo
+  libdb-6.2.dll sob AGPL-3.0) e firmware:
+  https://qemu.weilnetz.de/w64/ • https://www.qemu.org/download/
+
+- Linux 7.2.8 em modo PVH (cloud-hypervisor/linux), BusyBox estático 1.36.1
+  e glibc 2.39 (Ubuntu 24.04 na build pública):
+  https://kernel.org/ • https://busybox.net/ • https://packages.ubuntu.com/
+
+- OpenCode 2.6.7 (atualizável pelo app), licença MIT:
+  https://github.com/anomalyco/opencode
+
+- Go 1.27.5, x/sys e Yamux. Textos das licenças incluídos na pasta avisos/
+  e créditos completos em THIRD_PARTY_NOTICES.md no repositório oficial.

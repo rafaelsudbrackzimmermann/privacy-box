@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Box · OpenCode</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header>
+  <div class="brand"><img src="icon.svg" width="36" height="36" alt="">Privacy Box <small>BETA 0.1.6</small></div>
+  <button class="plain" id="quit">Encerrar e sair ↗</button>
+</header>
+<main>
+  <div class="lead">
+    <div>
+      <p class="kicker">OPENCODE COMPLETO ISOLADO NO WINDOWS</p>
+      <h1>Abra o OpenCode dentro da bolha.</h1>
+    </div>
+    <div id="status" role="status">Conectando…</div>
+  </div>
+  <div id="lab" hidden>Laboratório Linux sem AppContainer. Use só dados de teste.</div>
+  <p role="alert" id="error"></p>
+  <div id="folder-notice" class="confirm" role="status" hidden></div>
+  <div class="grid">
+    <section class="folder">
+      <div class="between">
+        <h2>1. Pasta da bolha</h2>
+        <button id="demo" class="plain" hidden>Usar exemplo</button>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 300 138" aria-hidden="true">
+          <g fill="none" stroke="#94b9a8" stroke-width="1" stroke-dasharray="3 4"><path d="M0 98h70l30-19M300 45h-40l-45 29"/><circle cx="48" cy="53" r="15"/><circle cx="232" cy="99" r="6"/></g>
+          <path d="M85 59 150 28l65 31-65 32z" fill="#164e41"/>
+          <g transform="translate(119 6) rotate(-11 28 48)"><rect width="66" height="85" rx="6" fill="#f5fff8" stroke="#205c49" stroke-width="2"/><path d="M11 15h28M11 25h44M11 35h44" stroke="#65b292" stroke-width="5"/></g>
+          <path d="M150 87V28h50l13 13v30z" fill="#c6f992" stroke="#164e41" stroke-width="2"/>
+          <path d="M85 59v48l65 30V90z" fill="#228063"/><path d="m150 90 65-31v48l-65 30z" fill="#164e41"/>
+          <path d="m85 59-26 12 64 31 27-12zm65 31 26 12 66-31-27-12z" fill="#81d8ad" stroke="#164e41" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="selected-box" id="selected-box">
+        <span class="badge-mini" id="folder-badge">Exemplo pronto</span>
+        <h3 id="folder"></h3>
+        <p id="folder-path" class="fullpath" hidden></p>
+        <p id="files"></p>
+        <p id="preview" class="preview"></p>
+      </div>
+      <div class="modebox" id="modebox">
+        <span class="modelabel">Modo dentro da cópia</span>
+        <div class="seg" role="group" aria-label="Modo da cópia">
+          <button type="button" id="mode-free" class="segbtn active">Livre na cópia</button>
+          <button type="button" id="mode-ro" class="segbtn">Somente leitura</button>
+        </div>
+        <p class="fine" id="modedesc">O OpenCode pode editar arquivos e usar terminal livremente na cópia descartável. Seus originais nunca são tocados.</p>
+      </div>
+      <button class="secondary" id="pick">Escolher pasta do computador</button>
+      <button id="stop" class="secondary" hidden>Descartar bolha e trocar pasta</button>
+      <p class="fine">Só uma cópia filtrada em memória entra na bolha. Itens ocultos, chaves comuns e links são ignorados.</p>
+    </section>
+
+    <section class="launch">
+      <div class="launch-top">
+        <h2>2. OpenCode oficial na bolha</h2>
+        <p id="launch-desc">Inicie a bolha para abrir o OpenCode App oficial completo (todos os provedores e plugins padrão) em janela dedicada, isolado do seu Windows.</p>
+        <div class="chips">
+          <span>Cópia descartável em RAM</span>
+          <span>Sem acesso ao disco do Windows</span>
+          <span>Sem acesso à LAN</span>
+          <span>Internet / VPN do seu PC</span>
+        </div>
+        <div class="update-box">
+          <div class="between">
+            <div>
+              <strong id="oc-version">OpenCode oficial completo</strong>
+              <span class="fine-inline" id="oc-sub">Todos os provedores liberados (Kilo, OpenCode, Anthropic, OpenAI, Google, OpenRouter e mais)</span>
+            </div>
+            <button type="button" id="update-oc" class="secondary compact">Atualizar OpenCode</button>
+          </div>
+          <p id="update-status" class="update-status" hidden></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="start" class="primary big">Iniciar bolha e abrir OpenCode App</button>
+        <button id="open-app" class="primary big" hidden>Abrir OpenCode App ↗</button>
+        <button id="open-harness" class="secondary big" hidden>Abrir OpenCode Harness (Terminal) ↗</button>
+        <p id="launch-hint" class="hint">A primeira abertura após instalar leva ~35–40 s (varredura inicial do Windows Defender). Depois fica em ~10–15 s.</p>
+      </div>
+
+      <div class="note">
+        <strong>OpenCode completo, sem cortes:</strong> dentro da bolha você escolhe qualquer provedor ou modelo em <em>Models</em> (a primeira abertura da lista de ~330 provedores e do modelo padrão pode levar alguns segundos), conecta suas chaves, alterna entre <em>Plan</em> e <em>Build</em> e usa o terminal integrado livremente no modo <em>Livre na cópia</em> (no modo <em>Somente leitura</em>, edição, terminal, shell e Harness ficam bloqueados). Ao encerrar a Privacy Box, toda a sessão Linux e o perfil temporário do navegador são fechados e descartados.
+      </div>
+    </section>
+  </div>
+  <footer>Pasta original intacta <span>·</span> AppContainer + Linux descartável <span>·</span> OpenCode oficial atualizável no app.</footer>
+</main>
+</body></html>

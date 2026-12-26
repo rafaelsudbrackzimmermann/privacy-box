@@ -1,3 +1,4 @@
+# Linux edition build & runtime artifacts
 .cache/
 __pycache__/
 *.py[cod]
@@ -18,5 +19,25 @@ out/
 .opencode/*
 !.opencode/skills/
 node_modules/
+
+# Windows edition build artifacts and upstream downloads (never commit)
+entrega/
+windows/build/
+windows/toolchain/
+windows/installer/raw/
+windows/installer/local/
+windows/installer/*.exe
+windows/installer/*.xbps
+windows/installer/extrair.log
+windows/machine/opencode
+windows/machine/models.json
+windows/sandbox.test.exe
+*.cpio
+*.cpio.tmp
+*.cpio.bak
+*.exe
+!windows/box_windows_amd64.syso
+
+# OS metadata
 .DS_Store
 Thumbs.db

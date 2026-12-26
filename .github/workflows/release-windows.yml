@@ -1,0 +1,171 @@
+name: Build & Release Windows x64 (Public Provenance)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão do pacote (ex.: 0.1.6-beta)"
+        required: true
+        default: "0.1.6-beta"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+env:
+  QEMU_INSTALLER_URL: "https://qemu.weilnetz.de/w64/2026/qemu-w64-setup-20261218.exe"
+  QEMU_INSTALLER_SHA512: "ce9e978ccf715a9cb987c7097ce7e99eb60567af771672eb215895943e89e3e0fa86dafa21394cd4dcfcb9b3f796515c43daa3dd1bef8983917bcc0466a6d2c8"
+  KERNEL_URL: "https://github.com/cloud-hypervisor/linux/releases/download/ch-release-v7.2.8-20261223/vmlinux-x86_64"
+  KERNEL_SHA256: "411c9a182248585659abd47edfdd5e385e712a2b6883353f7c0d594d0dfdff6c"
+  OPENCODE_TAG: "v2.6.7"
+
+jobs:
+  build-windows-installer:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Verify repository hygiene before release
+        run: python3 -B tests/check.py
+
+      - name: Resolve and verify release version against NSIS installer
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            V="${{ inputs.version }}"
+          else
+            V="${GITHUB_REF_NAME#v}"
+          fi
+          grep -Fq "OutFile \"..\\..\\entrega\\PrivacyBox-${V}-x64.exe\"" windows/installer/instalar.nsi || {
+            echo "ERRO: versão '${V}' não bate com OutFile em windows/installer/instalar.nsi" >&2
+            exit 1
+          }
+          grep -Fq "InstallDir \"\$LOCALAPPDATA\\PrivacyBox\\${V}\"" windows/installer/instalar.nsi || {
+            echo "ERRO: versão '${V}' não bate com InstallDir em windows/installer/instalar.nsi" >&2
+            exit 1
+          }
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ ! -f "docs/release-notes-windows-${V}.md" ]; then
+            echo "ERRO: notas da release ausentes em docs/release-notes-windows-${V}.md" >&2
+            exit 1
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Building Privacy Box Windows x64 $V"
+
+      - name: Install build tools (NSIS, 7zip, BusyBox static, pefile)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            nsis p7zip-full busybox-static python3-pefile ca-certificates curl
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.5"
+          cache-dependency-path: windows/go.sum
+
+      - name: Run all Windows unit and regression tests
+        working-directory: windows
+        run: go test -count=1 -v . ./wire ./machine
+
+      - name: Fetch and verify upstream QEMU Windows x64 (Stefan Weil)
+        working-directory: windows
+        run: |
+          mkdir -p installer/raw build/runtime/firmware build/avisos
+          curl -fSL "$QEMU_INSTALLER_URL" -o installer/qemu-w64-setup.exe
+          echo "$QEMU_INSTALLER_SHA512  installer/qemu-w64-setup.exe" | sha512sum -c -
+          7z x -y -oinstaller/raw installer/qemu-w64-setup.exe >/dev/null
+          python3 installer/pack.py
+          for fw in bios-256k.bin kvmvapic.bin linuxboot_dma.bin pvh.bin; do
+            cp "installer/raw/share/$fw" build/runtime/firmware/
+          done
+          cp -a avisos/. build/avisos/
+
+      - name: Fetch and verify upstream PVH Linux kernel
+        working-directory: windows
+        run: |
+          curl -fSL "$KERNEL_URL" -o build/runtime/kernel
+          echo "$KERNEL_SHA256  build/runtime/kernel" | sha256sum -c -
+
+      - name: Fetch and verify official OpenCode Linux x64 + provider catalog
+        working-directory: windows
+        run: |
+          mkdir -p /tmp/oc
+          BASE_URL="https://github.com/anomalyco/opencode/releases/download/${OPENCODE_TAG}"
+          curl -fSL "${BASE_URL}/SHA256SUMS" -o /tmp/oc/SHA256SUMS
+          curl -fSL "${BASE_URL}/opencode-linux-x64-baseline.tar.gz" -o /tmp/oc/opencode-linux-x64-baseline.tar.gz
+          (cd /tmp/oc && grep 'opencode-linux-x64-baseline.tar.gz' SHA256SUMS | sha256sum -c -)
+          tar -xzf /tmp/oc/opencode-linux-x64-baseline.tar.gz -C /tmp/oc
+          cp /tmp/oc/opencode machine/opencode
+          chmod 755 machine/opencode
+          curl -fSL "https://models.opencode.ai/api.json" -o machine/models.json
+
+      - name: Build disposable Linux guest.cpio in RAM
+        working-directory: windows
+        run: sh machine/build.sh
+
+      - name: Build PrivacyBox.exe and NSIS Windows x64 installer
+        working-directory: windows
+        run: sh installer/release.sh
+
+      - name: Generate MANIFESTO.sha256 and SHA256SUMS.txt
+        working-directory: windows
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          test -f "../entrega/PrivacyBox-${VERSION}-x64.exe"
+          python3 - <<'PY'
+          import hashlib, pathlib
+          base = pathlib.Path("build")
+          files = []
+          for x in ("PrivacyBox.exe", "LEIA-ME.txt", "runtime", "avisos"):
+              p = base / x
+              files.append(p) if p.is_file() else files.extend(sorted(i for i in p.rglob("*") if i.is_file()))
+          lines = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.as_posix()}" for f in sorted(files)]
+          pathlib.Path("MANIFESTO.sha256").write_text("\n".join(lines) + "\n")
+          print("MANIFESTO entries:", len(lines))
+          PY
+          cp MANIFESTO.sha256 ../entrega/MANIFESTO.sha256
+          (cd ../entrega && sha256sum "PrivacyBox-${VERSION}-x64.exe" MANIFESTO.sha256 > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Attest Build Provenance (GitHub Artifact Attestations)
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            entrega/PrivacyBox-${{ steps.ver.outputs.version }}-x64.exe
+            entrega/SHA256SUMS.txt
+            entrega/MANIFESTO.sha256
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: privacy-box-windows-x64-${{ steps.ver.outputs.version }}
+          path: |
+            entrega/PrivacyBox-${{ steps.ver.outputs.version }}-x64.exe
+            entrega/SHA256SUMS.txt
+            entrega/MANIFESTO.sha256
+
+      - name: Create Draft GitHub Release (on tag push — test on Windows before publishing)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.ver.outputs.version }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          NOTES="docs/release-notes-windows-${VERSION}.md"
+          EXTRA=()
+          case "$VERSION" in
+            *-*) EXTRA+=(--prerelease) ;;
+          esac
+          gh release create "$TAG" \
+            "entrega/PrivacyBox-${VERSION}-x64.exe" \
+            "entrega/SHA256SUMS.txt" \
+            "entrega/MANIFESTO.sha256" \
+            --draft \
+            "${EXTRA[@]}" \
+            --title "Privacy Box ${VERSION} (Windows x64)" \
+            --notes-file "$NOTES"

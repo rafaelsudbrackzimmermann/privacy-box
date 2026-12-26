@@ -1,0 +1,19 @@
+#!/bin/sh
+export PATH=/bin LD_LIBRARY_PATH=/lib64
+mount -t proc proc /proc
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm /tmp /workspace
+mount -t devpts -o mode=620,gid=5,ptmxmode=666 devpts /dev/pts
+[ -e /dev/ptmx ] && chmod 666 /dev/ptmx
+mount -t sysfs sys /sys
+mount -t tmpfs -o mode=1777 tmpfs /tmp
+mount -t tmpfs tmpfs /dev/shm
+mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /workspace
+mkdir -p /tmp/home
+chown 1000:1000 /tmp/home
+ip link set lo up
+export HOME=/tmp/home USER=user LOGNAME=user SHELL=/bin/sh TERM=xterm-256color COLORTERM=truecolor LANG=C.UTF-8 TZ=UTC
+export OPENCODE_DISABLE_AUTOUPDATE=1 OPENCODE_DISABLE_PROJECT_CONFIG=1 OPENCODE_MODELS_PATH=/etc/models.json OPENCODE_DISABLE_MODELS_FETCH=1 DO_NOT_TRACK=1 OTEL_SDK_DISABLED=true SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+echo guest-ready
+/bin/service
+echo b >/proc/sysrq-trigger

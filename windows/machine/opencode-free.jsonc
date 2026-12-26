@@ -1,0 +1,10 @@
+{
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "small_model": "opencode/deepseek-v4.1-flash-free",
+  "username": "user",
+  "timezone": "UTC",
+  "share": "disabled",
+  "update": "disable",
+  "snapshots": false,
+  "warming": false
+}
