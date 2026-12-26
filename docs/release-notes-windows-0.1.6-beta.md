@@ -1,6 +1,6 @@
 # Privacy Box 0.1.6-beta para Windows (x64)
 
-Chegou a primeira versão beta pública da Privacy Box para **Windows 10 e Windows 11 x64**: rode o **OpenCode 2.6.7 oficial completo** dentro de uma **bolha Linux descartável em RAM**, sem precisar de WSL, Docker ou conta de administrador — e sem expor o resto do seu computador.
+Chegou a primeira versão beta pública da Privacy Box para **Windows 10 e Windows 11 x64**: rode o **OpenCode 2.6.7 oficial completo** dentro de uma **bolha Linux descartável em RAM**, sem precisar de WSL, Docker ou conta de administrador, e sem expor o resto do seu computador.
 
 ## Download direto
 
@@ -22,14 +22,14 @@ Chegou a primeira versão beta pública da Privacy Box para **Windows 10 e Windo
 ## Como começar em 3 passos
 
 1. Baixe [**`PrivacyBox-0.1.6-beta-x64.exe`**](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/PrivacyBox-0.1.6-beta-x64.exe) (no botão acima ou na seção **Assets** no final desta página) e execute o instalador (funciona em conta padrão do Windows, sem pedir administrador).
-2. Abra o atalho **Privacy Box**. Mantenha o exemplo fictício pronto para testar em 1 minuto — ou clique em **Escolher pasta do computador** e escolha **Livre na cópia** ou **Somente leitura**.
+2. Abra o atalho **Privacy Box**. Mantenha o exemplo fictício pronto para testar em 1 minuto, ou clique em **Escolher pasta do computador** e escolha **Livre na cópia** ou **Somente leitura**.
 3. Clique em **Iniciar bolha e abrir OpenCode App** *(a primeira abertura após instalar leva ~35–40 s por causa da varredura inicial do Windows Defender; nas seguintes cai para ~10–15 s)*. Ao terminar, clique em **Encerrar e sair**.
 
 ## Sobre o aviso do Windows Defender SmartScreen
 
-Como este é um projeto open source novo sem certificado comercial Authenticode pago, o Windows pode mostrar a tela azul **"O Windows protegeu o computador — Fornecedor desconhecido"**.
+Como este é um projeto open source novo sem certificado comercial Authenticode pago, o Windows pode mostrar a tela azul **"O Windows protegeu o computador"** (fornecedor desconhecido).
 
-Isso não indica código malicioso — e você **não precisa confiar na palavra de ninguém**. Escolha qualquer um dos 3 caminhos abaixo para conferir a autenticidade do pacote antes de abrir:
+Isso não indica código malicioso, e você **não precisa confiar na palavra de ninguém**. Escolha qualquer um dos 3 caminhos abaixo para conferir a autenticidade do pacote antes de abrir:
 
 <details>
 <summary><strong>1. Conferir o hash SHA-256 no PowerShell</strong></summary>

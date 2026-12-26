@@ -1,16 +1,16 @@
 # Privacy Box para OpenCode
 
-Rode o [OpenCode](https://opencode.ai) — com modelos gratuitos sem login nem chave de API, ou qualquer um dos ~330 provedores suportados — dentro de uma **bolha Linux descartável**, sem dar acesso ao resto do seu computador.
+Rode o [OpenCode](https://opencode.ai) (com modelos gratuitos sem login nem chave de API, ou qualquer um dos ~330 provedores suportados) dentro de uma **bolha Linux descartável**, sem dar acesso ao resto do seu computador.
 
 A proposta lembra o LibreWolf ou o Mullvad Browser, mas feita para agentes de IA: você escolhe uma única pasta, o programa trabalha em uma **cópia temporária** (sem montar nem tocar nos seus arquivos originais) e apaga toda a sessão quando você sai.
 
 ## Baixar (`v0.1.6-beta`)
 
-> **Usa Windows?** Clique direto no link do instalador `.exe` na tabela abaixo — você **não** precisa clicar em **Code > Download ZIP** nem baixar o código-fonte.
+> **Usa Windows?** Clique direto no link do instalador `.exe` na tabela abaixo. Você **não** precisa clicar em **Code > Download ZIP** nem baixar o código-fonte.
 
 | Sistema | Download direto | Como começar |
 | --- | --- | --- |
-| **Windows 10 e 11 (x64)** | [**⬇ Baixar instalador (.exe · 183 MB)**](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/PrivacyBox-0.1.6-beta-x64.exe) | **1 clique** — sem WSL, sem Docker e sem admin ([ver passos](#instalar-no-windows-1-clique)) |
+| **Windows 10 e 11 (x64)** | [**⬇ Baixar instalador (.exe · 183 MB)**](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/PrivacyBox-0.1.6-beta-x64.exe) | **1 clique**, sem WSL, sem Docker e sem admin ([ver passos](#instalar-no-windows-1-clique)) |
 | **Linux (x86_64 com KVM)** | [**⬇ Baixar pacote (.tar.gz)**](https://github.com/rafaelsudbrackzimmermann/privacy-box/archive/refs/tags/v0.1.6-beta.tar.gz) · [**(.zip)**](https://github.com/rafaelsudbrackzimmermann/privacy-box/archive/refs/tags/v0.1.6-beta.zip) | Extraia (ou clone) e rode `bash linux/install-linux.sh` ([ver passos](#instalar-pelo-terminal-linux)) |
 | **macOS ou Linux sem KVM** | [**Guia por SSH**](docs/guia-tecnico.md#windows-e-macos-por-ssh) | Conecta por SSH a uma máquina Linux x86_64 com KVM |
 
@@ -50,12 +50,12 @@ O que já vem integrado no aplicativo:
 
 ### Apareceu a tela azul do Windows Defender SmartScreen?
 
-Por ser um projeto open source novo sem certificado comercial pago, o Windows pode mostrar o aviso **"O Windows protegeu o computador — Fornecedor desconhecido"**.
+Por ser um projeto open source novo sem certificado comercial pago, o Windows pode mostrar o aviso **"O Windows protegeu o computador"** (fornecedor desconhecido).
 
-Isso **não significa que há código malicioso** — e você **não precisa confiar na palavra de ninguém**. Clique em qualquer opção abaixo se quiser verificar o instalador antes de executar:
+Isso **não significa que há código malicioso**, e você **não precisa confiar na palavra de ninguém**. Clique em qualquer opção abaixo se quiser verificar o instalador antes de executar:
 
 <details>
-<summary><strong>Opção 1 — Conferir o hash SHA-256 no PowerShell</strong></summary>
+<summary><strong>Opção 1: Conferir o hash SHA-256 no PowerShell</strong></summary>
 
 Rode no PowerShell (na pasta onde baixou o instalador) e compare o resultado com o arquivo `SHA256SUMS.txt` anexado à release:
 
@@ -66,7 +66,7 @@ Get-FileHash .\PrivacyBox-0.1.6-beta-x64.exe -Algorithm SHA256
 </details>
 
 <details>
-<summary><strong>Opção 2 — Validar a atestação criptográfica do GitHub Actions</strong></summary>
+<summary><strong>Opção 2: Validar a atestação criptográfica do GitHub Actions</strong></summary>
 
 Se você usa a CLI oficial do GitHub (`gh`), confirme com um comando que o executável foi gerado pelo workflow público deste repositório, sem intervenção manual:
 
@@ -77,13 +77,13 @@ gh attestation verify .\PrivacyBox-0.1.6-beta-x64.exe --repo rafaelsudbrackzimme
 </details>
 
 <details>
-<summary><strong>Opção 3 — Inspecionar o código e compilar você mesmo</strong></summary>
+<summary><strong>Opção 3: Inspecionar o código e compilar você mesmo</strong></summary>
 
 Todo o código é aberto em [`windows/`](windows/), construído publicamente por [`.github/workflows/release-windows.yml`](.github/workflows/release-windows.yml). Veja o passo a passo de compilação e diagnóstico em [`docs/guia-windows.md`](docs/guia-windows.md).
 
 </details>
 
-> **Controle Inteligente de Aplicativos (Windows 11):** em PCs onde o *Smart App Control* está em modo rígido, programas sem assinatura comercial podem ser bloqueados. **Não desative as proteções do Windows** — veja os detalhes em [`docs/guia-windows.md`](docs/guia-windows.md).
+> **Controle Inteligente de Aplicativos (Windows 11):** em PCs onde o *Smart App Control* está em modo rígido, programas sem assinatura comercial podem ser bloqueados. **Não desative as proteções do Windows**; veja os detalhes em [`docs/guia-windows.md`](docs/guia-windows.md).
 
 ---
 
@@ -132,7 +132,7 @@ Quem já estiver no OpenCode no Linux também pode chamar `@instalar-privacy-box
 
 ## Modos de uso
 
-Nos dois sistemas, tudo acontece em uma **cópia temporária** que some ao fechar — nada do que o agente alterar lá dentro modifica sua pasta original. Se quiser guardar algum arquivo criado na sessão, copie-o antes de sair.
+Nos dois sistemas, tudo acontece em uma **cópia temporária** que some ao fechar: nada do que o agente alterar lá dentro modifica sua pasta original. Se quiser guardar algum arquivo criado na sessão, copie-o antes de sair.
 
 ### No Windows (`windows/`)
 
@@ -170,12 +170,12 @@ A cópia em RAM aceita até **128 MB por arquivo**, **512 MB no total** e **5.00
 <details>
 <summary><strong>Ver estrutura de pastas do repositório</strong></summary>
 
-- [`windows/`](windows/) — código-fonte em Go, interface local e empacotador NSIS da edição nativa **Windows 10/11 x64**.
-- [`linux/`](linux/) — código-fonte em Python, C e Shell da edição nativa **Linux x86_64 com KVM**.
-- [`docs/`](docs/) — diagrama visual e guias técnicos das edições [Windows](docs/guia-windows.md) e [Linux](docs/guia-tecnico.md).
-- [`examples/`](examples/) — planilhas fictícias (`produtos.csv` e `vendas.csv`) para o teste rápido.
-- [`tests/`](tests/) — verificações estáticas, testes de filtro e higiene da árvore (`python3 -B tests/check.py`).
-- [`.github/workflows/`](.github/workflows/) — CI automático e build público da release Windows com atestação criptográfica.
+- [`windows/`](windows/): código-fonte em Go, interface local e empacotador NSIS da edição nativa **Windows 10/11 x64**.
+- [`linux/`](linux/): código-fonte em Python, C e Shell da edição nativa **Linux x86_64 com KVM**.
+- [`docs/`](docs/): diagrama visual e guias técnicos das edições [Windows](docs/guia-windows.md) e [Linux](docs/guia-tecnico.md).
+- [`examples/`](examples/): planilhas fictícias (`produtos.csv` e `vendas.csv`) para o teste rápido.
+- [`tests/`](tests/): verificações estáticas, testes de filtro e higiene da árvore (`python3 -B tests/check.py`).
+- [`.github/workflows/`](.github/workflows/): CI automático e build público da release Windows com atestação criptográfica.
 
 </details>
 
