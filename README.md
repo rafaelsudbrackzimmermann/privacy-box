@@ -4,17 +4,32 @@ Rode o [OpenCode](https://opencode.ai) — com modelos gratuitos sem login nem c
 
 A proposta lembra o LibreWolf ou o Mullvad Browser, mas feita para agentes de IA: você escolhe uma única pasta, o programa trabalha em uma **cópia temporária** (sem montar nem tocar nos seus arquivos originais) e apaga toda a sessão quando você sai.
 
-![Como funciona a Privacy Box](docs/como-funciona.svg)
+## Baixar (`v0.1.6-beta`)
 
-## Escolha como rodar
+> **Usa Windows?** Clique direto no link do instalador `.exe` na tabela abaixo — você **não** precisa clicar em **Code > Download ZIP** nem baixar o código-fonte.
 
-| Sistema | Como começar | Isolamento por baixo do capô | Código |
-| --- | --- | --- | --- |
-| **Windows 10 e 11 (x64)** | **1 clique:** instalador em **[Releases](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases)** *(sem WSL, sem Docker e sem admin)* | Windows AppContainer + Job Object + Linux em RAM (QEMU) + proxy HTTP/HTTPS público | [`windows/`](windows/) |
-| **Linux (x86_64 com KVM)** | **Terminal:** `bash linux/install-linux.sh` e `./privacy-box run examples` | MicroVM Cloud Hypervisor (`/dev/kvm`) + `virtiofsd` em `bubblewrap` + filtro `vsock` | [`linux/`](linux/) |
-| **macOS ou Linux sem KVM** | **SSH:** conecte a uma máquina Linux x86_64 com KVM | Mesma microVM KVM rodando no host Linux remoto | [`docs/guia-tecnico.md`](docs/guia-tecnico.md#windows-e-macos-por-ssh) |
+| Sistema | Download direto | Como começar |
+| --- | --- | --- |
+| **Windows 10 e 11 (x64)** | [**⬇ Baixar instalador (.exe · 183 MB)**](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/PrivacyBox-0.1.6-beta-x64.exe) | **1 clique** — sem WSL, sem Docker e sem admin ([ver passos](#instalar-no-windows-1-clique)) |
+| **Linux (x86_64 com KVM)** | [**⬇ Baixar pacote (.tar.gz)**](https://github.com/rafaelsudbrackzimmermann/privacy-box/archive/refs/tags/v0.1.6-beta.tar.gz) · [**(.zip)**](https://github.com/rafaelsudbrackzimmermann/privacy-box/archive/refs/tags/v0.1.6-beta.zip) | Extraia (ou clone) e rode `bash linux/install-linux.sh` ([ver passos](#instalar-pelo-terminal-linux)) |
+| **macOS ou Linux sem KVM** | [**Guia por SSH**](docs/guia-tecnico.md#windows-e-macos-por-ssh) | Conecta por SSH a uma máquina Linux x86_64 com KVM |
+
+*Notas da versão e verificação de integridade: [**Release v0.1.6-beta**](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/tag/v0.1.6-beta) · [`SHA256SUMS.txt`](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/SHA256SUMS.txt) · [`MANIFESTO.sha256`](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/MANIFESTO.sha256)*
 
 > **Teste em 1 minuto sem usar seus arquivos:** tanto a tela inicial do Windows quanto a pasta [`examples/`](examples/) já trazem duas planilhas fictícias (`produtos.csv` e `vendas.csv`) prontas para você experimentar a bolha agora mesmo.
+
+![Como funciona a Privacy Box](docs/como-funciona.svg)
+
+<details>
+<summary><strong>Ver o isolamento por baixo do capô em cada sistema</strong></summary>
+
+| Sistema | Isolamento por baixo do capô | Código |
+| --- | --- | --- |
+| **Windows 10 e 11 (x64)** | Windows AppContainer + Job Object + Linux em RAM (QEMU) + proxy HTTP/HTTPS público | [`windows/`](windows/) |
+| **Linux (x86_64 com KVM)** | MicroVM Cloud Hypervisor (`/dev/kvm`) + `virtiofsd` em `bubblewrap` + filtro `vsock` | [`linux/`](linux/) |
+| **macOS ou Linux sem KVM** | Mesma microVM KVM rodando no host Linux remoto | [`docs/guia-tecnico.md`](docs/guia-tecnico.md#windows-e-macos-por-ssh) |
+
+</details>
 
 ---
 
@@ -22,7 +37,7 @@ A proposta lembra o LibreWolf ou o Mullvad Browser, mas feita para agentes de IA
 
 Funciona no **Windows 10 e Windows 11 x64** em conta comum, sem pedir permissão de administrador:
 
-1. Baixe `PrivacyBox-0.1.6-beta-x64.exe` na aba **[Releases](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases)** e execute o instalador.
+1. Baixe [**`PrivacyBox-0.1.6-beta-x64.exe`**](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/PrivacyBox-0.1.6-beta-x64.exe) (também listado na aba **[Releases](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases)**) e execute o instalador.
 2. Abra o atalho **Privacy Box** (criado na Área de Trabalho e no Menu Iniciar). Para testar rápido, mantenha o exemplo fictício já selecionado; para usar seus arquivos, clique em **Escolher pasta do computador** e selecione **Livre na cópia** ou **Somente leitura**.
 3. Clique em **Iniciar bolha e abrir OpenCode App** *(a primeira abertura leva ~35–40 s por causa da varredura inicial do Windows Defender; as próximas caem para ~10–15 s)*.
 

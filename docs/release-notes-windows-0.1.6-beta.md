@@ -2,6 +2,15 @@
 
 Chegou a primeira versão beta pública da Privacy Box para **Windows 10 e Windows 11 x64**: rode o **OpenCode 2.6.7 oficial completo** dentro de uma **bolha Linux descartável em RAM**, sem precisar de WSL, Docker ou conta de administrador — e sem expor o resto do seu computador.
 
+## Download direto
+
+| Sistema | Arquivo | Detalhes |
+| --- | --- | --- |
+| **Windows 10 e 11 (x64)** | [**⬇ Baixar `PrivacyBox-0.1.6-beta-x64.exe` (183 MB)**](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/PrivacyBox-0.1.6-beta-x64.exe) | Instalador em 1 clique, sem WSL, Docker ou admin |
+| **Linux (x86_64 com KVM)** | [**⬇ Baixar pacote `.tar.gz`**](https://github.com/rafaelsudbrackzimmermann/privacy-box/archive/refs/tags/v0.1.6-beta.tar.gz) · [**`.zip`**](https://github.com/rafaelsudbrackzimmermann/privacy-box/archive/refs/tags/v0.1.6-beta.zip) | Extraia e rode `bash linux/install-linux.sh` |
+
+*Verificação de integridade: [`SHA256SUMS.txt`](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/SHA256SUMS.txt) · [`MANIFESTO.sha256`](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/MANIFESTO.sha256)*
+
 ## O que você ganha nesta versão
 
 - **OpenCode 2.6.7 completo, sem cortes:** App oficial em janela dedicada + **Abrir OpenCode Harness (Terminal)** com suporte total a UTF-8 e acentos no Windows 10 e 11 + todos os ~330 provedores liberados (OpenCode, Kilo, Anthropic, OpenAI, Google, OpenRouter, GitHub Copilot e mais) e terminal integrado funcional.
@@ -12,7 +21,7 @@ Chegou a primeira versão beta pública da Privacy Box para **Windows 10 e Windo
 
 ## Como começar em 3 passos
 
-1. Baixe `PrivacyBox-0.1.6-beta-x64.exe` nos arquivos abaixo e execute o instalador (funciona em conta padrão do Windows, sem pedir administrador).
+1. Baixe [**`PrivacyBox-0.1.6-beta-x64.exe`**](https://github.com/rafaelsudbrackzimmermann/privacy-box/releases/download/v0.1.6-beta/PrivacyBox-0.1.6-beta-x64.exe) (no botão acima ou na seção **Assets** no final desta página) e execute o instalador (funciona em conta padrão do Windows, sem pedir administrador).
 2. Abra o atalho **Privacy Box**. Mantenha o exemplo fictício pronto para testar em 1 minuto — ou clique em **Escolher pasta do computador** e escolha **Livre na cópia** ou **Somente leitura**.
 3. Clique em **Iniciar bolha e abrir OpenCode App** *(a primeira abertura após instalar leva ~35–40 s por causa da varredura inicial do Windows Defender; nas seguintes cai para ~10–15 s)*. Ao terminar, clique em **Encerrar e sair**.
 
